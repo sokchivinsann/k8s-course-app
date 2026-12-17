@@ -48,3 +48,9 @@ jobs:
             --password-stdin
 
           docker push "$IMAGE:$TAG"
+      - name: Sign
+        run: |
+          curl -sSL https://raw.githubusercontent.com/sigstore/cosign/releases/latest/download/cosign-linux-amd64 
+          sudo install cosign /usr/local/bin/
+          DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "$IMAGE:$TAG")
+          cosign sign --yes "$DIGEST"
