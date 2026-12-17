@@ -6,7 +6,7 @@ on:
       - 'app/**'
   workflow_dispatch: {}
 permissions:
-    contents: write
+    contents: read
     packages: write
     id-token: write
 jobs:
