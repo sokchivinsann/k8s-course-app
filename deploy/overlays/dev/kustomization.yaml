@@ -4,7 +4,7 @@ resources:
 patches:
   - target: 
       kind: Service
-    patch: '[{"op":"add", "path":"/spec/ports/0/nodePort", "value":30080}]'
+    patch: '[{"op":"add", "path":"/spec/ports/0/nodePort", "value":30082}]'
 images:
   - name: app
     newTag: "alpine"
