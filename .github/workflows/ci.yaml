@@ -24,9 +24,9 @@ jobs:
        
       - name: Scan
         run: |
-          curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/v0.77.0/contrib/install.sh \
-            | sudo sh -s -- -b /usr/local/bin v0.77.0
-          trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed "$IMAGE:$TAG"
+          curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+          trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed $IMAGE:$TAG
+        
       - name: Push
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
