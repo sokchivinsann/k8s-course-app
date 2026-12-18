@@ -1,0 +1,19 @@
+   apiVersion: apps/v1
+   kind: Deployment
+   metadata:
+     name: blue
+   spec:
+     replicas: 2
+     selector:
+       matchLabels: {app: blue}
+     template:
+       metadata:
+         labels: {app: blue}
+       spec:
+         tolerations:
+         - {key: team, operator: Equal, value: blue, effect: NoSchedule}
+         nodeSelector:
+           team: blue
+         containers:
+         - name: nginx
+           image: nginx
